@@ -31,7 +31,7 @@ Please keep in mind that `adb` and `fastboot` are NOT the generic ones that you 
 
 For the Windows repo, it's also advisable to keep the `res/driver` directory as it contains the driver that XiaoMiTool will install on Windows to be able to connect to the devices. Also, it's advisable to start the program with administrative priviledges (you can use the launch4j launcher to do that) to be able to install the drivers.
 
-The java version used for this gradle configuration is java 11, however the source code is compatible with java 1.8, making it possible to compile a version for 32bit jre 1.8.
+The build runs on Gradle 8 (the wrapper is included), which requires a JDK 17 or newer to be installed (`JAVA_HOME`); the produced bytecode targets Java 11. The source code itself is compatible with java 1.8, making it possible to compile a version for 32bit jre 1.8. Although I've only run this on arm64 and amd64 (64-bit) targets.
 
 XiaoMiTool V2 uses JavaFX for the gui, therefore if you want to create a bundle, you have to create a JRE image with the JavaFX module. You can get more details on how to do that on the [official JavaFX guide](https://openjfx.io/openjfx-docs/). If you compile the project for JRE 1.8, JavaFX is already bundled in the standard JRE.
 

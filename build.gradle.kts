@@ -12,17 +12,15 @@ plugins {
 
     // Apply the application plugin to add support for building a CLI application.
     application
-    id("org.openjfx.javafxplugin") version "0.0.9"
+    id("org.openjfx.javafxplugin") version "0.1.0"
 
 }
 
 repositories {
-    // Use jcenter for resolving dependencies.
-    // You can declare any Maven/Ivy/file repository here.
     flatDir {
         dirs("lib")
     }
-    jcenter()
+    mavenCentral()
 }
 
 
@@ -32,12 +30,11 @@ java {
 }
 
 javafx {
-    version = "11.0.2"
+    version = "17.0.13"
     modules = listOf("javafx.controls", "javafx.fxml", "javafx.web", "javafx.swing")
 }
 
-
-tasks.compileJava {
+tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
 }
 
@@ -70,5 +67,5 @@ dependencies {
 
 application {
     // Define the main class for the application.
-    mainClassName = "com.xiaomitool.v2.gui.MainWindow"
+    mainClass.set("com.xiaomitool.v2.gui.MainWindow")
 }
